@@ -72,7 +72,7 @@ export class LoginComponent {
     this.authService.login(this.email.trim(), this.senha.trim()).subscribe({
       next: () => {
         this.carregando.set(false);
-        this.router.navigate(['/lancamentos']);
+        void this.router.navigate(['/lancamentos']);
       },
       error: (err: HttpErrorResponse) => {
         this.carregando.set(false);

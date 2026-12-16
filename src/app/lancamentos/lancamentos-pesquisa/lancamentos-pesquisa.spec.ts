@@ -88,4 +88,16 @@ describe('LancamentosPesquisa', () => {
       expect.objectContaining({ pagina: 0, tamanho: 5 })
     );
   });
+
+  it('deve inferir o status pela data de pagamento e pelo tipo quando ausente', () => {
+    const despesa = mockLancamentos.conteudo[0];
+    const receita = mockLancamentos.conteudo[1];
+
+    expect(component.obterStatusLabel(despesa)).toBe('Pendente');
+    expect(component.obterStatusSeverity(despesa)).toBe('warn');
+    expect(component.obterStatusLabel(receita)).toBe('Recebido');
+    expect(component.obterStatusSeverity(receita)).toBe('success');
+    expect(component.obterStatusLabel({ ...despesa, data_pagamento: '2026-06-30' })).toBe('Pago');
+    expect(component.obterStatusLabel({ ...receita, status: 'CANCELADO' })).toBe('Cancelado');
+  });
 });

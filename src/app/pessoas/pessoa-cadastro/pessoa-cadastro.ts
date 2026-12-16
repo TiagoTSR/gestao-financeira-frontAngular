@@ -23,7 +23,6 @@ import {
 
 import { PessoaService } from '../pessoa.service';
 import {
-  Pessoa,
   CriarPessoaRequest,
   AtualizarPessoaRequest,
   Endereco
@@ -112,7 +111,7 @@ export class PessoaCadastro implements OnInit {
   }
 
   salvar(form?: NgForm): void {
-    if (form && form.invalid) {
+    if (form?.invalid) {
       Object.keys(form.controls).forEach(key => {
         form.controls[key].markAsTouched();
       });
@@ -144,7 +143,7 @@ export class PessoaCadastro implements OnInit {
             summary: 'Sucesso',
             detail: 'Pessoa atualizada com sucesso!'
           });
-          this.router.navigate(['/pessoas']);
+          void this.router.navigate(['/pessoas']);
         },
         error: (err) => {
           console.error('Erro ao atualizar pessoa:', err);
@@ -170,7 +169,7 @@ export class PessoaCadastro implements OnInit {
             summary: 'Sucesso',
             detail: 'Pessoa cadastrada com sucesso!'
           });
-          this.router.navigate(['/pessoas']);
+          void this.router.navigate(['/pessoas']);
         },
         error: (err) => {
           console.error('Erro ao criar pessoa:', err);
@@ -201,10 +200,10 @@ export class PessoaCadastro implements OnInit {
       estado: '',
       ativo: true
     };
-    this.router.navigate(['/pessoas/novo']);
+    void this.router.navigate(['/pessoas/novo']);
   }
 
   voltar(): void {
-    this.router.navigate(['/pessoas']);
+    void this.router.navigate(['/pessoas']);
   }
 }

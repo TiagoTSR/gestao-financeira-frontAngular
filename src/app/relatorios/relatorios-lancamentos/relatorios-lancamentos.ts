@@ -73,7 +73,7 @@ export class RelatoriosLancamentos {
         a.download = `relatorio-lancamentos_${this.dataInicio()}_${this.dataFim()}.pdf`;
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
+        a.remove();
         window.URL.revokeObjectURL(url);
 
         this.messageService.add({
@@ -108,7 +108,7 @@ export class RelatoriosLancamentos {
         a.download = `relatorio-lancamentos_${this.dataInicio()}_${this.dataFim()}.xlsx`;
         document.body.appendChild(a);
         a.click();
-        document.body.removeChild(a);
+        a.remove();
         window.URL.revokeObjectURL(url);
 
         this.messageService.add({

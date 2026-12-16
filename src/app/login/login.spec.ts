@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -46,7 +47,7 @@ describe('LoginComponent', () => {
   });
 
   it('deve exibir mensagem de erro quando AuthService.login falhar', () => {
-    authServiceMock.login.mockReturnValue(throwError(() => new Error('401 Unauthorized')));
+    authServiceMock.login.mockReturnValue(throwError(() => new HttpErrorResponse({ status: 401, statusText: 'Unauthorized' })));
 
     component.email = 'admin@example.com';
     component.senha = 'senha_errada';

@@ -21,8 +21,6 @@ import { LancamentoService } from '../lancamento.service';
 import { CategoriaService } from '../../categorias/categoria.service';
 import { PessoaService } from '../../pessoas/pessoa.service';
 import {
-  Categoria,
-  Pessoa,
   CriarLancamentoRequest,
   AtualizarLancamentoRequest,
   TipoLancamento
@@ -134,19 +132,21 @@ export class LancamentoCadastro implements OnInit {
   carregarLancamento(id: string): void {
     this.lancamentoService.buscarPorId(id).subscribe({
       next: (lancamento: any) => {
+        const categoriaIdAlternativo = lancamento.categoria_id ? String(lancamento.categoria_id) : null;
+        const pessoaIdAlternativo = lancamento.pessoa_id ? String(lancamento.pessoa_id) : null;
         this.lancamento = {
           id: lancamento.id ? String(lancamento.id) : undefined,
           tipo: lancamento.tipo || 'DESPESA',
           dataVencimento: lancamento.data_vencimento ? new Date(lancamento.data_vencimento + 'T00:00:00') : null,
           dataPagamento: lancamento.data_pagamento ? new Date(lancamento.data_pagamento + 'T00:00:00') : null,
           descricao: lancamento.descricao || '',
-          valor: typeof lancamento.valor === 'string' ? parseFloat(lancamento.valor) : lancamento.valor,
+          valor: typeof lancamento.valor === 'string' ? Number.parseFloat(lancamento.valor) : lancamento.valor,
           categoriaId: (lancamento.categoria?.id !== undefined && lancamento.categoria?.id !== null)
             ? String(lancamento.categoria.id)
-            : (lancamento.categoria_id ? String(lancamento.categoria_id) : null),
+            : categoriaIdAlternativo,
           pessoaId: (lancamento.pessoa?.id !== undefined && lancamento.pessoa?.id !== null)
             ? String(lancamento.pessoa.id)
-            : (lancamento.pessoa_id ? String(lancamento.pessoa_id) : null),
+            : pessoaIdAlternativo,
           observacao: lancamento.observacao || '',
           totalParcelas: lancamento.total_parcelas || 1
         };
@@ -156,7 +156,7 @@ export class LancamentoCadastro implements OnInit {
   }
 
   salvar(form?: NgForm): void {
-    if (form && form.invalid) {
+    if (form?.invalid) {
       Object.keys(form.controls).forEach(key => {
         form.controls[key].markAsTouched();
       });
@@ -201,7 +201,7 @@ export class LancamentoCadastro implements OnInit {
             summary: 'Sucesso',
             detail: 'Lançamento atualizado com sucesso!'
           });
-          this.router.navigate(['/lancamentos']);
+          void this.router.navigate(['/lancamentos']);
         },
         error: (err) => {
           console.error('Erro ao atualizar lançamento:', err);
@@ -233,7 +233,7 @@ export class LancamentoCadastro implements OnInit {
             summary: 'Sucesso',
             detail: 'Lançamento cadastrado com sucesso!'
           });
-          this.router.navigate(['/lancamentos']);
+          void this.router.navigate(['/lancamentos']);
         },
         error: (err) => {
           console.error('Erro ao criar lançamento:', err);
@@ -264,7 +264,7 @@ export class LancamentoCadastro implements OnInit {
       observacao: '',
       totalParcelas: 1
     };
-    this.router.navigate(['/lancamentos/novo']);
+    void this.router.navigate(['/lancamentos/novo']);
   }
 
   private formatarDataIso(data: Date): string {

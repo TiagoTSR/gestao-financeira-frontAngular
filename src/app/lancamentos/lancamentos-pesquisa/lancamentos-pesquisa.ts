@@ -112,18 +112,24 @@ export class LancamentosPesquisa implements OnInit {
   }
 
   obterStatusSeverity(lancamento: Lancamento): 'warn' | 'success' | 'danger' | 'info' {
-    const status = lancamento.status || (lancamento.data_pagamento ? (lancamento.tipo === 'RECEITA' ? 'RECEBIDO' : 'PAGO') : 'PENDENTE');
+    const status = this.obterStatus(lancamento);
     if (status === 'PAGO' || status === 'RECEBIDO') return 'success';
     if (status === 'CANCELADO') return 'danger';
     return 'warn';
   }
 
   obterStatusLabel(lancamento: Lancamento): string {
-    const status = lancamento.status || (lancamento.data_pagamento ? (lancamento.tipo === 'RECEITA' ? 'RECEBIDO' : 'PAGO') : 'PENDENTE');
+    const status = this.obterStatus(lancamento);
     if (status === 'PAGO') return 'Pago';
     if (status === 'RECEBIDO') return 'Recebido';
     if (status === 'CANCELADO') return 'Cancelado';
     return 'Pendente';
+  }
+
+  private obterStatus(lancamento: Lancamento): StatusLancamento {
+    if (lancamento.status) return lancamento.status;
+    if (!lancamento.data_pagamento) return 'PENDENTE';
+    return lancamento.tipo === 'RECEITA' ? 'RECEBIDO' : 'PAGO';
   }
 
   quitar(lancamento: Lancamento): void {

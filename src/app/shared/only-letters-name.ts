@@ -9,8 +9,8 @@ export class OnlyLettersName {
   @Input() maxLength = 100;
 
   constructor(
-    private el: ElementRef<HTMLInputElement>,
-    @Optional() private control: NgControl
+    private readonly el: ElementRef<HTMLInputElement>,
+    @Optional() private readonly control: NgControl
   ) {}
 
   @HostListener('keydown', ['$event'])

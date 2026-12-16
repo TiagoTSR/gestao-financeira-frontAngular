@@ -27,27 +27,15 @@ describe('StateDirective', () => {
     inputEl = fixture.debugElement.query(By.css('input')).nativeElement;
   });
 
-  it('deve converter letras minúsculas para maiúsculas', () => {
-    inputEl.value = 'sp';
+  it.each([
+    ['sp', 'SP'],
+    ['mgs', 'MG'],
+    ['r1j#', 'RJ']
+  ])('deve formatar %s como %s', (entrada, esperado) => {
+    inputEl.value = entrada;
     inputEl.dispatchEvent(new Event('input'));
     fixture.detectChanges();
 
-    expect(inputEl.value).toBe('SP');
-  });
-
-  it('deve limitar a 2 caracteres', () => {
-    inputEl.value = 'mgs';
-    inputEl.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-
-    expect(inputEl.value).toBe('MG');
-  });
-
-  it('deve remover números e caracteres especiais', () => {
-    inputEl.value = 'r1j#';
-    inputEl.dispatchEvent(new Event('input'));
-    fixture.detectChanges();
-
-    expect(inputEl.value).toBe('RJ');
+    expect(inputEl.value).toBe(esperado);
   });
 });

@@ -63,4 +63,17 @@ describe('LancamentoCadastro', () => {
     expect(component.categorias().length).toBe(1);
     expect(component.pessoas().length).toBe(1);
   });
+
+  it('deve carregar valor e identificadores nos formatos aninhado e legado', () => {
+    mockLancamentoService.buscarPorId.mockReturnValue(of({
+      id: 1, tipo: 'DESPESA', valor: '12.50',
+      categoria: { id: 0 }, categoria_id: 7, pessoa_id: 8
+    }));
+
+    component.carregarLancamento('1');
+
+    expect(component.lancamento.valor).toBe(12.5);
+    expect(component.lancamento.categoriaId).toBe('0');
+    expect(component.lancamento.pessoaId).toBe('8');
+  });
 });
