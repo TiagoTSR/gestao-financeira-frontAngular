@@ -21,7 +21,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   const token = typeof window !== 'undefined' ? localStorage.getItem('access_token') : null;
   const headers: Record<string, string> = {};
 
-  if (token) {
+  if (token && !req.headers.has('Authorization')) {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
@@ -41,7 +41,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
       if (error.status === 401) {
         return authService.renovarToken().pipe(
           switchMap((res) => {
-            if (res && res.access_token) {
+            if (res?.access_token) {
               const retryHeaders: Record<string, string> = {
                 Authorization: `Bearer ${res.access_token}`
               };
@@ -57,7 +57,7 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
               return next(retryReq);
             }
             if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
-              router.navigate(['/login']);
+              void router.navigate(['/login']);
             }
             return throwError(() => error);
           })
