@@ -2,175 +2,151 @@
 
 [![Angular 21](https://img.shields.io/badge/Angular-21-DD0031.svg)](https://angular.dev/)
 [![PrimeNG 21](https://img.shields.io/badge/PrimeNG-21-blue.svg)](https://primeng.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](https://www.typescriptlang.org/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-black.svg)](https://vercel.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg)](https://www.typescriptlang.org/)
 
-Interface web moderna, responsiva e de alta performance desenvolvida em **Angular 21** e **PrimeNG 21** para gerenciamento financeiro completo, consumo de APIs RESTful, relatórios analíticos e controle patrimonial.
+Interface web de gestão financeira desenvolvida com **Angular 21** e **PrimeNG**, integrada à API REST do projeto. Oferece autenticação, dashboard, gestão de lançamentos e pessoas e emissão de relatórios.
 
 ---
 
 ## 🌐 Ecossistema do Projeto
 
-Esta aplicação consome a API backend construída em **Arquitetura Hexagonal**:
+- **Backend:** [Gestão Financeira API](https://github.com/TiagoTSR/gestao-financeira-api), desenvolvido com Java e Spring Boot.
+- **Frontend Angular:** esta aplicação.
+- **Frontend React:** implementação alternativa da interface, integrada à mesma API.
 
-- **Backend API (Spring Boot):** [gestao-financeira-api-Hexagonnal-J25](https://github.com/TiagoTSR/gestao-financeira-api-Hexagonnal-J25)
-  - Desenvolvido em **Java 25**, **Spring Boot 4**, **PostgreSQL**, mensageria com **RabbitMQ**, segurança JWT e motores de relatórios nativos em PDF e Excel.
-- **Ambientes em Produção:**
-  - **Interface Web (Vercel):** `https://gestao-financeira-front-angular.vercel.app`
-  - **API REST (Railway):** `https://gestao-financeira-api-hexagonnal-j25-production.up.railway.app`
+O endereço da API anteriormente hospedada no Railway expirou. Configure uma API disponível antes de gerar uma versão de produção.
 
 ---
 
 ## 📌 Sumário
-- [Destaques Técnicos](#-destaques-técnicos)
-- [Funcionalidades da Aplicação](#-funcionalidades-da-aplicação)
+
+- [Tecnologias Utilizadas](#️-tecnologias-utilizadas)
 - [Estrutura do Projeto](#-estrutura-do-projeto)
-- [Segurança & Interceptor JWT](#-segurança--interceptor-jwt)
-- [Configuração de Ambientes](#-configuração-de-ambientes)
+- [Módulos e Recursos](#-módulos-e-recursos)
+- [Autenticação e Segurança](#️-autenticação-e-segurança)
+- [Configuração de Ambientes](#️-configuração-de-ambientes)
 - [Como Executar Localmente](#-como-executar-localmente)
-- [Compilação e Deploy](#-compilação-e-deploy)
+- [Compilação de Produção](#-compilação-de-produção)
+- [Testes](#-testes)
+- [Padrão de Commits](#️-padrão-de-commits)
 - [Autor](#-autor)
 
 ---
 
-## ⚡ Destaques Técnicos
+## 🛠️ Tecnologias Utilizadas
 
-| Recurso | Detalhes |
+| Tecnologia | Uso |
 |---|---|
-| **Arquitetura Reativa** | Uso de **Angular Signals** (`signal`, `computed`) para gerenciamento de estado previsível e granular |
-| **Standalone Components** | Componentes independentes sem sobrecarga de `NgModules` |
-| **Control Flow Moderno** | Diretivas nativas de fluxo `@if`, `@for`, `@else` do Angular 21 |
-| **Design System PrimeNG** | Biblioteca de componentes UI PrimeNG 21 + PrimeFlex + PrimeIcons |
-| **Multi-Environment** | Alternância automática de endpoints entre desenvolvimento e produção via `angular.json` |
-
----
-
-## 🚀 Funcionalidades da Aplicação
-
-### 🔐 1. Autenticação & Cadastro
-- **Login com Credenciais**: Entrada com e-mail/usuário e senha.
-- **Alternância de Visibilidade da Senha**: Botão intuitivo com ícones dinâmicos (`pi-eye` / `pi-eye-slash`) para visualizar ou ocultar os caracteres digitados.
-- **Criação de Conta**: Formulário com validações em tempo real de tamanho mínimo e formato de e-mail.
-- **Sessão Persistente**: Armazenamento seguro de tokens com interceptor automático em requisições protegidas.
-
-### 📊 2. Dashboard Financeiro
-- Indicadores visuais de saldo atual, total de receitas e total de despesas.
-- Gráficos analíticos de distribuição por categorias e evolução temporal.
-
-### 💳 3. Lançamentos Financeiros
-- Controle de **Receitas** e **Despesas**.
-- Suporte a parcelamentos (`1/3`, `2/3`, etc.).
-- Badges visuais coloridas de status financeiro (`PAGO`, `RECEBIDO`, `PENDENTE`, `CANCELADO`).
-- Filtros por período, categoria, pessoa e tipo de operação.
-
-### 👥 4. Gestão de Pessoas
-- Cadastro completo de credores, favorecidos e clientes.
-- Ativação e desativação de contatos.
-
-### 📑 5. Central de Relatórios
-- Exportação instantânea de relatórios analíticos por período em dois formatos:
-  - **Relatório PDF**: Layout executivo com KPIs, cabeçalho corporativo e listagem zebrada.
-  - **Planilha Excel (.xlsx)**: Planilha pronta para conciliação bancária e contábil.
+| Angular 21 e TypeScript 5.9 | Componentes standalone, rotas e serviços |
+| Angular Signals e RxJS | Estado e operações assíncronas |
+| PrimeNG, PrimeFlex e PrimeIcons | Componentes e estilos da interface |
+| Vitest e jsdom | Execução dos testes de unidade |
 
 ---
 
 ## 📂 Estrutura do Projeto
 
-```
+```text
 src/
 ├── app/
-│   ├── core/                        # Núcleo da aplicação
-│   │   ├── guards/                  # AuthGuard para proteção de rotas
-│   │   ├── interceptors/            # AuthInterceptor (injeção do token JWT)
-│   │   └── services/                # Serviços HTTP (Auth, Lançamentos, Pessoas, etc.)
-│   ├── dashboard/                   # Módulo de Dashboard com métricas financeiras
-│   ├── lancamentos/                 # Telas e tabelas de lançamentos
-│   ├── login/                       # Tela de autenticação e registro com toggle de senha
-│   ├── navbar/                      # Barra de navegação responsiva com drawer lateral
-│   ├── pessoas/                     # Gestão de contatos e pessoas
-│   └── relatorios/                  # Emissão de relatórios em PDF e Excel
-├── environments/                    # Configurações de API por ambiente
-│   ├── environment.ts               # Produção (aponta para o Railway)
-│   └── environment.development.ts   # Desenvolvimento (aponta para localhost:8080)
-└── public/                          # Ativos estáticos e ícones da aplicação
+│   ├── core/          # Autenticação, guard e interceptor HTTP
+│   ├── categorias/    # Serviço de categorias
+│   ├── dashboard/     # Visão geral financeira
+│   ├── lancamentos/   # Pesquisa e cadastro de lançamentos
+│   ├── login/         # Login e cadastro de usuário
+│   ├── pessoas/       # Pesquisa e cadastro de pessoas
+│   ├── relatorios/    # Relatórios de lançamentos
+│   ├── shared/        # Diretivas compartilhadas
+│   └── app.routes.ts  # Rotas da aplicação
+└── environments/      # Endereços da API por configuração de build
+public/                # Arquivos estáticos
 ```
 
 ---
 
-## 🛡️ Segurança & Interceptor JWT
+## 🚀 Módulos e Recursos
 
-Todas as chamadas HTTP para o backend são monitoradas pelo `AuthInterceptor`:
-1. Verifica se o usuário possui um token JWT válido em `localStorage`.
-2. Injeta automaticamente o cabeçalho:
-   ```http
-   Authorization: Bearer <seu_token_jwt>
-   ```
-3. Rotas privadas são resguardadas pelo `authGuard`, redirecionando usuários não autenticados diretamente para a tela de `/login`.
+- **Autenticação:** login, cadastro de usuário e proteção das rotas privadas.
+- **Dashboard:** indicadores e gráficos financeiros.
+- **Lançamentos:** pesquisa, cadastro e edição de receitas e despesas.
+- **Pessoas:** pesquisa, cadastro e edição de pessoas.
+- **Relatórios:** emissão de relatórios de lançamentos em PDF e Excel pela API.
+
+As rotas principais são `/login`, `/dashboard`, `/lancamentos`, `/pessoas` e `/relatorios/lancamentos`.
+
+---
+
+## 🛡️ Autenticação e Segurança
+
+O `AuthService` mantém o estado da sessão e armazena os tokens e os dados do usuário no `localStorage`. O `authGuard` protege as rotas privadas. O interceptor adiciona o token Bearer às requisições aplicáveis, envia credenciais e o token CSRF nas operações pertinentes e tenta renovar a sessão em respostas 401.
+
+O frontend obtém o token CSRF em `/auth/csrf`. Para acesso entre origens, a API precisa permitir a origem exata da interface no CORS e aceitar credenciais. Em produção, ajuste também os atributos dos cookies conforme o protocolo e os domínios usados.
 
 ---
 
 ## ⚙️ Configuração de Ambientes
 
-O projeto utiliza substituição de arquivos no build (`fileReplacements`) no `angular.json`:
+| Configuração | Arquivo | Endereço atual |
+|---|---|---|
+| Desenvolvimento (`npm start`) | `src/environments/environment.development.ts` | `http://localhost:8081` |
+| Produção (`npm run build`) | `src/environments/environment.ts` | URL antiga do Railway, expirada |
 
-- **Desenvolvimento (`environment.development.ts`):**
-  ```typescript
-  export const environment = {
-    production: false,
-    apiUrl: 'http://localhost:8080'
-  };
-  ```
-
-- **Produção (`environment.ts`):**
-  ```typescript
-  export const environment = {
-    production: true,
-    apiUrl: 'https://gestao-financeira-api-hexagonnal-j25-production.up.railway.app'
-  };
-  ```
+O `angular.json` substitui o arquivo de produção pelo de desenvolvimento na configuração `development`. Altere `apiUrl` no arquivo correspondente ao ambiente. Para produção, informe a URL pública atual da API **antes do build**; ela é incorporada aos arquivos gerados.
 
 ---
 
 ## 💻 Como Executar Localmente
 
 ### Pré-requisitos
-- **Node.js** 20+ ou 22+ (LTS)
-- **NPM** instalado
-- Backend da API em execução (localmente ou via Railway)
 
-### 1. Clonar e Instalar Dependências
-```bash
-git clone https://github.com/TiagoTSR/gestao-financeira-frontAngular.git
-cd gestao-financeira-frontAngular
-npm install
-```
+- Node.js compatível com o Angular CLI: `^20.19.0`, `^22.12.0` ou `>=24.0.0`, e npm.
+- API e suas dependências em execução. No Docker Compose da API, a porta publicada é `8081`; consulte o README da API para configurar o `.env` e iniciar os serviços.
 
-### 2. Iniciar o Servidor de Desenvolvimento
+### Instalação e execução
+
+No diretório do frontend Angular:
+
 ```bash
+npm ci
 npm start
-# ou
-ng serve
 ```
 
-Acesse no navegador: `http://localhost:4200`
+Acesse [http://localhost:4200](http://localhost:4200). Se a API estiver em outra porta ou endereço, ajuste `apiUrl` em `src/environments/environment.development.ts`.
 
 ---
 
-## 📦 Compilação e Deploy
+## 📦 Compilação de Produção
 
-Para gerar o pacote otimizado de produção:
+Depois de configurar a URL da API em `src/environments/environment.ts`:
+
 ```bash
 npm run build
 ```
 
-Os artefatos compilados serão gerados na pasta `dist/gestao-financeira-frontAngular`.  
-O repositório está configurado para **Deploy Contínuo (CI/CD)** automático na **Vercel** a cada push na branch `master`.
+Os arquivos são gerados em `dist/gestao-financeira-frontAngular/`. Ao publicar a aplicação, configure o servidor para encaminhar rotas da aplicação ao `index.html` e autorize a origem publicada no CORS da API.
+
+---
+
+## 🧪 Testes
+
+```bash
+# Executar uma vez
+npm test -- --watch=false
+
+# Executar em modo de observação
+npm test
+```
+
+Os arquivos `*.spec.ts` ficam próximos aos componentes, serviços e diretivas testados.
+
+---
+
+## 🏷️ Padrão de Commits
+
+O projeto segue Conventional Commits: `feat:` para funcionalidades, `fix:` para correções, `refactor:` para refatorações, `test:` para testes, `docs:` para documentação e `ci:` para integração contínua.
 
 ---
 
 ## 👨‍💻 Autor
 
-Desenvolvido por **Tiago Silva Rufiniano**  
-- **GitHub:** [@TiagoTSR](https://github.com/TiagoTSR)
-- **Repositório da API Backend:** [gestao-financeira-api-Hexagonnal-J25](https://github.com/TiagoTSR/gestao-financeira-api-Hexagonnal-J25)
+Desenvolvido por **Tiago Silva Rufiniano** — [@TiagoTSR](https://github.com/TiagoTSR).
